@@ -40,6 +40,25 @@ class Tree {
         return cleanArr;
     }
 
+    insert(value,  currentNode = this.root) {
+
+        //base case 
+        if(currentNode === null) {
+             return new Node(value);
+            
+        }
+        
+        else{
+            if(value < currentNode.value) {
+            currentNode.left = this.insert(value, currentNode.left)
+            } 
+            else{
+            currentNode.right = this.insert(value, currentNode.right)
+        }
+        }
+        return currentNode;
+
+    }
 
      // Add this method to the class to use prettyPrint easily
     prettyPrint(node = this.root, prefix = '', isLeft = true) {
@@ -59,5 +78,5 @@ class Tree {
 
 const tree = new Tree([23,453,234,22,554,3,3,3,56]);
 
-
+tree.insert(20234);
 tree.prettyPrint();
