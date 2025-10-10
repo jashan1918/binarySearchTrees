@@ -49,7 +49,7 @@ class Tree {
 
   delete(value, currentNode = this.root) {
     //check if the value exists in the tree
-  if (currentNode === null) {
+  if (currentNode.value === null) {
     console.log("this value doesn't exist in the tree");
     return null;
 }
@@ -71,13 +71,15 @@ class Tree {
       }
     }
 
-    if(value < currentNode.value) {
-        currentNode.left = this.delete(value, currentNode.left);
-    } else {
-        currentNode.right = this.delete(value, currentNode.right);
+    if(currentNode.value === value) {
+      return currentNode;
+    } else if(value < currentNode.value) {
+      currentNode.left = this.find(value, currentNode.left);
+    } else{
+      currentNode.right = this.find(value, currentNode.right)
     }
 
-    return currentNode;
+   
   }
   //find min function used to find the successor of the 2 child node when it is being deleted
     findMin(node) {
@@ -86,6 +88,29 @@ class Tree {
     }
     return node;
 }
+
+
+//find method to find a node in the tree
+
+    find(value, currentNode = this.root) {
+      if(currentNode === null) {
+        console.log("this value doesn't exist")
+        return null;
+      }  
+
+      if(currentNode.value ===  value) {
+        return currentNode;
+      }
+
+      if(value < currentNode.value) {
+        currentNode = this.find(value, currentNode.left);
+      }else {
+        currentNode = this.find(value, currentNode.right);
+      }
+
+      return currentNode;
+    }
+
 
   // Add this method to the class to use prettyPrint easily
   prettyPrint(node = this.root, prefix = "", isLeft = true) {
@@ -110,7 +135,7 @@ class Tree {
 const tree = new Tree([23, 453, 234, 22, 554, 3, 3, 3, 56]);
 
 
-tree.prettyPrint();
+// tree.prettyPrint();
  
-tree.delete(56);
-tree.prettyPrint()
+console.log(tree.find(56));
+tree.prettyPrint();
