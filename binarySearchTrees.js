@@ -108,6 +108,11 @@ class Tree {
   }
 
   levelOrderForEach(callback) {
+    //check if the parameter sent is a callback or not
+    if(typeof callback !== "function") {
+      throw new TypeError("The callback argument must be a function");
+    }
+
     let currentNode = this.root;
     let queue = [this.root];
     let head = 0;
@@ -150,3 +155,4 @@ const tree = new Tree([23, 453, 234, 22, 554, 3, 3, 3, 56]);
 
 tree.prettyPrint();
 tree.levelOrderForEach((node) => console.log(node.value));
+
