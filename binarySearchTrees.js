@@ -150,6 +150,27 @@ class Tree {
 
   }
 
+    inOrderForEach(callback, currentNode = this.root) {
+
+      //check if the callback is a function
+      if(typeof callback !== "function") {
+        throw new TypeError("the callback isnt a function");
+      }
+
+      //check if the tree is empty
+      if(this.root === null) return;
+
+      //base Case
+      if(!currentNode) {
+        return;
+      }
+      // recursion part
+
+      this.preOrderForEach(callback, currentNode.left);
+    callback(currentNode);
+      this.preOrderForEach(callback, currentNode.right);
+
+    }
   // Add this method to the class to use prettyPrint easily
   prettyPrint(node = this.root, prefix = "", isLeft = true) {
     if (node === null) return;
@@ -170,11 +191,13 @@ class Tree {
   }
 }
 
-const tree = new Tree([23, 453, 234, 22, 554, 3, 3, 3, 56]);
+const tree = new Tree([3,5,7,10,15]);
 
 // tree.prettyPrint();
 
 tree.prettyPrint();
 // tree.levelOrderForEach((node) => console.log(node.value));
-tree.preOrderForEach(node => console.log(node));
+// tree.preOrderForEach(node => console.log(node));
+
+tree.inOrderForEach(node => console.log(node.value))
 
