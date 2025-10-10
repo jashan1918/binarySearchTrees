@@ -49,19 +49,18 @@ class Tree {
 
   delete(value, currentNode = this.root) {
     //check if the value exists in the tree
-  if (currentNode.value === null) {
-    console.log("this value doesn't exist in the tree");
-    return null;
-}
-
+    if (currentNode.value === null) {
+      console.log("this value doesn't exist in the tree");
+      return null;
+    }
 
     if (currentNode.value === value) {
       if (currentNode.left === null && currentNode.right === null) {
         return null;
       } else if (currentNode.left !== null && currentNode.right === null) {
-            return currentNode.left;
+        return currentNode.left;
       } else if (currentNode.left === null && currentNode.right !== null) {
-        return currentNode.right
+        return currentNode.right;
       } else {
         // Two children
         let minRight = this.findMin(currentNode.right);
@@ -71,46 +70,59 @@ class Tree {
       }
     }
 
-    if(currentNode.value === value) {
+    if (currentNode.value === value) {
       return currentNode;
-    } else if(value < currentNode.value) {
+    } else if (value < currentNode.value) {
       currentNode.left = this.find(value, currentNode.left);
-    } else{
-      currentNode.right = this.find(value, currentNode.right)
+    } else {
+      currentNode.right = this.find(value, currentNode.right);
     }
-
-   
   }
   //find min function used to find the successor of the 2 child node when it is being deleted
-    findMin(node) {
+  findMin(node) {
     while (node.left !== null) {
-        node = node.left;
+      node = node.left;
     }
     return node;
-}
+  }
 
+  //find method to find a node in the tree
 
-//find method to find a node in the tree
+  find(value, currentNode = this.root) {
+    if (currentNode === null) {
+      console.log("this value doesn't exist");
+      return null;
+    }
 
-    find(value, currentNode = this.root) {
-      if(currentNode === null) {
-        console.log("this value doesn't exist")
-        return null;
-      }  
-
-      if(currentNode.value ===  value) {
-        return currentNode;
-      }
-
-      if(value < currentNode.value) {
-        currentNode = this.find(value, currentNode.left);
-      }else {
-        currentNode = this.find(value, currentNode.right);
-      }
-
+    if (currentNode.value === value) {
       return currentNode;
     }
 
+    if (value < currentNode.value) {
+      currentNode = this.find(value, currentNode.left);
+    } else {
+      currentNode = this.find(value, currentNode.right);
+    }
+
+    return currentNode;
+  }
+
+  levelOrderForEach(callback) {
+    let currentNode = this.root;
+    let queue = [this.root];
+    let head = 0;
+
+    //checking if the tree is empty
+    if (currentNode === null) {
+      return "the tree is empty";
+    }
+    while (queue.length > 0) {
+      const node = queue.shift();
+      callback(node);
+      if (node.left) queue.push(node.left);
+      if (node.right) queue.push(node.right);
+    }
+  }
 
   // Add this method to the class to use prettyPrint easily
   prettyPrint(node = this.root, prefix = "", isLeft = true) {
@@ -134,8 +146,7 @@ class Tree {
 
 const tree = new Tree([23, 453, 234, 22, 554, 3, 3, 3, 56]);
 
-
 // tree.prettyPrint();
- 
-console.log(tree.find(56));
+
 tree.prettyPrint();
+tree.levelOrderForEach((node) => console.log(node.value));
