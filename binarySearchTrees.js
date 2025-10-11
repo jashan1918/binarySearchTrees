@@ -194,6 +194,25 @@ class Tree {
       callback(currentNode);
 
     }
+
+    height(value) {
+      //find the node by calling the find method
+      const node = this.find(value);
+      if(!node) return null;
+      return this.#heightHelper(node)
+
+    }
+
+
+      #heightHelper(node) {
+        if(!node) return -1
+        const leftHeihght = this.#heightHelper(node.left);
+        const rightHeight = this.#heightHelper(node.right);
+        return Math.max(leftHeihght, rightHeight) +1;
+      }
+   
+
+    
   // Add this method to the class to use prettyPrint easily
   prettyPrint(node = this.root, prefix = "", isLeft = true) {
     if (node === null) return;
@@ -220,6 +239,7 @@ const tree = new Tree([3,5,7,10,15]);
 
 tree.prettyPrint();
 
-tree.postOrderForEach(node => console.log(node.value))
-tree.inOrderForEach(node => console.log(node.value));
+// tree.postOrderForEach(node => console.log(node.value))
+// tree.inOrderForEach(node => console.log(node.value));
 
+console.log(tree.height(3))
