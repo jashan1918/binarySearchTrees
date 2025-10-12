@@ -11,7 +11,9 @@ class Tree {
     this.root = this.buildTree(cleanArr, 0, cleanArr.length - 1);
   }
 
-  buildTree(arr, start, end) {
+  buildTree(arr, start = 0, end = arr.length - 1) {
+    if(!arr.length) return null;
+
     if (start > end) {
       return null;
     }
@@ -32,18 +34,26 @@ class Tree {
   }
 
   insert(value, currentNode = this.root) {
+
+    // If the tree is empty
+  if (this.root === null) {
+    this.root = new Node(value);
+    return this.root;
+  }
+
     //base case
-    if (currentNode.value === null) {
+    if (currentNode === null) {
       return new Node(value);
-    } else {
-      if (value < currentNode.value) {
-        currentNode.left = this.insert(value, currentNode.left);
-      } else {
-        const minNode = this.findMin(currentNode.right);
-        currentNode.value = minNode.value;
-        currentNode.right = this.delete(minNode.value, currentNode.right);
-      }
-    }
+    } 
+
+    //recursion part
+   if (value < currentNode.value) {
+  currentNode.left = this.insert(value, currentNode.left);
+} else if (value > currentNode.value) {
+  currentNode.right = this.insert(value, currentNode.right);
+}
+
+    
     return currentNode;
   }
 
@@ -80,6 +90,8 @@ class Tree {
   }
   //find min function used to find the successor of the 2 child node when it is being deleted
   findMin(node) {
+
+     if (node === null) return null;
     while (node.left !== null) {
       node = node.left;
     }
@@ -231,6 +243,15 @@ class Tree {
 
         return true;
       }
+
+      rebalance() {
+        const newArr = [];
+
+       (this.inOrderForEach(node => newArr.push(node.value)));
+        // console.log(newArr);
+
+       this.root = this.buildTree(newArr);
+      }
    
 
     
@@ -254,14 +275,4 @@ class Tree {
   }
 }
 
-const tree = new Tree([12,34,34,2,56,78,3.,23]);
-
-
-
-tree.prettyPrint();
-
-// tree.postOrderForEach(node => console.log(node.value))
-// tree.inOrderForEach(node => console.log(node.value));
-
-console.log(tree.height(3))
-console.log(tree.isBalanced());
+export default Tree;
