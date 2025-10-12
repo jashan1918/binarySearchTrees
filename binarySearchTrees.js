@@ -210,6 +210,27 @@ class Tree {
         const rightHeight = this.#heightHelper(node.right);
         return Math.max(leftHeihght, rightHeight) +1;
       }
+
+
+      isBalanced(currentNode) {
+
+        if(!this.root) return true;
+
+        //baseCase
+        if(!currentNode) return true;
+
+        const leftBalanced = this.isBalanced(currentNode.left);
+        const rightBalanced = this.isBalanced(currentNode.right);
+
+        if(!leftBalanced || !rightBalanced) return false;
+
+        const leftHeight = this.height(currentNode.left);
+        const rightHeight= this.height(currentNode.right);
+
+        if(Math.abs(leftHeight - rightHeight) > 1) return false;
+
+        return true;
+      }
    
 
     
@@ -233,7 +254,7 @@ class Tree {
   }
 }
 
-const tree = new Tree([3,5,7,10,15]);
+const tree = new Tree([12,34,34,2,56,78,3.,23]);
 
 
 
@@ -243,3 +264,4 @@ tree.prettyPrint();
 // tree.inOrderForEach(node => console.log(node.value));
 
 console.log(tree.height(3))
+console.log(tree.isBalanced());
